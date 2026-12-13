@@ -1,0 +1,317 @@
+/* Базове скидання та захист від переповнення (Крок 1 і Крок 2) */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* Відступ під фіксовану шапку на десктопі */
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: #1e293b;
+  background-color: #f8fafc;
+  padding-top: 70px;
+  overflow-x: hidden; /* Крок 2.2: ліквідація горизонтального скролу */
+}
+
+/* Крок 2.1: Гумові зображення */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+}
+
+/* Контейнер без жорсткої фіксованої ширини (Крок 1.4) */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Шапка сайту */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #0f4c5c;
+  color: #ffffff;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+header nav ul {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+header nav a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+header nav a:hover {
+  background-color: #1b6b7e;
+}
+
+/* Секції та Hero */
+section {
+  padding: 80px 40px;
+}
+
+.hero {
+  background: linear-gradient(135deg, #0f4c5c, #2a9d8f);
+  color: #ffffff;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 24px;
+  color: #0f4c5c;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.badge {
+  background-color: #e76f51;
+  color: #fff;
+  font-size: 0.85rem;
+  padding: 4px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+/* Grid-галерея на десктопі (3 колонки) */
+.grid-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card {
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.card h3 {
+  margin: 12px 0 8px;
+  color: #0f4c5c;
+}
+
+/* Таблиця */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+th, td {
+  padding: 12px 16px;
+  border: 1px solid #cbd5e1;
+  text-align: left;
+}
+
+th {
+  background-color: #0f4c5c;
+  color: #ffffff;
+}
+
+/* Форма */
+form {
+  max-width: 600px;
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+}
+
+.radio-group {
+  border: 1px solid #cbd5e1;
+  padding: 12px;
+  border-radius: 4px;
+  display: flex;
+  gap: 16px;
+}
+
+button[type="submit"] {
+  background-color: #2a9d8f;
+  color: #ffffff;
+  border: none;
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Кнопка повернення вгору */
+.btn-top {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  width: 48px;
+  height: 48px;
+  background-color: #e76f51;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================================================
+   Крок 3. Адаптація макета під планшети (max-width: 1024px)
+   ========================================================= */
+@media screen and (max-width: 1024px) {
+  .grid-gallery {
+    grid-template-columns: repeat(2, 1fr); /* 2 колонки замість 3 */
+  }
+
+  section {
+    padding: 50px 20px; /* Зменшені відступи секцій */
+  }
+
+  .hero h1 {
+    font-size: 2.2rem; /* Масштабування заголовка Hero */
+  }
+}
+
+/* =========================================================
+   Крок 4. Мобільна оптимізація під смартфони (max-width: 768px)
+   ========================================================= */
+@media screen and (max-width: 768px) {
+  html {
+    scroll-padding-top: 130px; /* Оновлення під висоту дворядової шапки */
+  }
+
+  body {
+    padding-top: 120px;
+  }
+
+  /* Трансформація шапки у вертикальний стек */
+  .header-container {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  header nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  /* Одноколонковий макет карток */
+  .grid-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .card, article {
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  /* Адаптація форми */
+  form {
+    width: 100%;
+    padding: 16px;
+  }
+
+  .radio-group {
+    flex-direction: column; /* Вертикальна колонка для радіокнопок */
+    gap: 10px;
+  }
+
+  /* Збільшення сенсорних областей (WCAG >= 44x44px) */
+  button[type="submit"],
+  header nav a,
+  .btn-top {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* =========================================================
+   Крок 5. Тонке доведення для компактних екранів (max-width: 480px)
+   ========================================================= */
+@media screen and (max-width: 480px) {
+  .hero h1 {
+    font-size: 23px; /* 22–24px */
+  }
+
+  h2 {
+    font-size: 19px; /* 18–20px */
+  }
+
+  .btn-top {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    right: 15px;
+    bottom: 15px;
+    font-size: 1.1rem;
+  }
+
+  span.badge {
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    display: inline-block;
+  }
+}

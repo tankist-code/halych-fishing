@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Риболовля у Галичі — Дністер та водойми Прикарпаття</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="container header-container">
+      <a href="#" class="logo">🎣 ГаличРибалка</a>
+      <nav>
+        <ul>
+          <li><a href="#locations">Локації</a></li>
+          <li><a href="#fish">Види риб</a></li>
+          <li><a href="#calendar">Календар кльову</a></li>
+          <li><a href="#feedback">Поділитися трофеєм</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero-секція -->
+    <section class="hero">
+      <div class="container">
+        <h1>Риболовля у стародавньому Галичі</h1>
+        <p>Найкращі місця на річці Дністер, Ломниці та Бурштинському водосховищі для фідеру, спінінгу та поплавцевої ловлі.</p>
+      </div>
+    </section>
+
+    <!-- Секція локацій та трофеїв (Grid-сітка) -->
+    <section id="locations">
+      <div class="container">
+        <h2>Популярні рибальські локації</h2>
+        <div class="grid-gallery">
+          <article class="card">
+            <img src="dnister.jpg" alt="Річка Дністер біля Галича">
+            <h3>Русло Дністра під замком</h3>
+            <p>Швидка течія, кам'янисте дно. Ідеально для ловлі голавля, підуста та марени.</p>
+          </article>
+          <article class="card">
+            <img src="burshtyn.jpg" alt="Бурштинське водосховище">
+            <h3>Бурштинське водосховище</h3>
+            <p>Тепла вода цілий рік. Чудовий кльов коропа, карася, товстолоба та судака.</p>
+          </article>
+          <article class="card">
+            <img src="limnytsia.jpg" alt="Гирло річки Лімниця">
+            <h3>Гирло річки Лімниця</h3>
+            <p>Найчистіша річка Європи впадає у Дністер. Місце полювання щуки та окуня.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Таблиця з бейджем (для перевірки Кроку 5) -->
+    <section id="calendar">
+      <div class="container">
+        <h2>Календар активності риби <span class="badge">Сезон 2026</span></h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Вид риби</th>
+                <th>Найкраща снасть</th>
+                <th>Період активності</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Судак</td>
+                <td>Джиг, воблери</td>
+                <td>Вересень — Листопад</td>
+              </tr>
+              <tr>
+                <td>Лящ</td>
+                <td>Фідер, донка</td>
+                <td>Травень — Серпень</td>
+              </tr>
+              <tr>
+                <td>Голавль</td>
+                <td>Ультралайт, нахлист</td>
+                <td>Червень — Вересень</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Форма зворотного зв'язку -->
+    <section id="feedback">
+      <div class="container">
+        <h2>Поділіться своїм уловом</h2>
+        <form action="#" method="post">
+          <label for="name">Ваше ім'я:</label>
+          <input type="text" id="name" name="name" placeholder="Тарас" required>
+
+          <label for="spot">Локація:</label>
+          <input type="text" id="spot" name="spot" placeholder="Наприклад: Залуква, Дністер">
+
+          <fieldset class="radio-group">
+            <legend>Тип снасті:</legend>
+            <label><input type="radio" name="tackle" value="spinning" checked> Спінінг</label>
+            <label><input type="radio" name="tackle" value="feeder"> Фідер</label>
+            <label><input type="radio" name="tackle" value="float"> Поплавок</label>
+          </fieldset>
+
+          <button type="submit">Надіслати звіт</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <a href="#" class="btn-top" aria-label="Повернутися вгору">↑</a>
+
+</body>
+</html>
